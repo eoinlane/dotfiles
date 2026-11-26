@@ -1,0 +1,15 @@
+# neomutt mailcap — searched before /etc/mailcap (see mailcap_path in neomuttrc).
+#
+# Entry order matters: neomutt uses the FIRST match for an explicit view (`v` on the
+# text/html part), and the first *copiousoutput* match for auto_view.
+#
+# 1) Explicit view -> open in Chromium, never Firefox, and fully DETACHED
+#    (setsid + background + all std fds to /dev/null) so the browser can't hold
+#    neomutt's pipe open (that deadlock blocked neomutt on anon_pipe_read). The
+#    $DISPLAY test skips this over pure SSH, falling through to the w3m entry.
+text/html; setsid chromium-browser %s >/dev/null 2>&1 </dev/null & ; test=test -n "$DISPLAY"; nametemplate=%s.html
+
+# 2) auto_view / inline -> render HTML as readable text with w3m. No browser, and
+#    text-dump mode does not fetch remote images/trackers. w3m dumps because its
+#    stdout (neomutt's pipe) is not a tty.
+text/html; w3m -I %{charset} -T text/html; copiousoutput;

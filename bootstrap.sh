@@ -417,6 +417,43 @@ link_bin() {
 }
 
 # ---------------------------------------------------------------------------
+# Symlink neomutt config (neomuttrc + mailcap) into ~/.config/neomutt.
+# File-level so machine-local files in the dir are left alone.
+# ---------------------------------------------------------------------------
+link_neomutt() {
+    mkdir -p "$HOME/.config/neomutt"
+    for name in neomuttrc mailcap; do
+        local target="$DOTFILES_DIR/neomutt/$name"
+        local link="$HOME/.config/neomutt/$name"
+        if [ -e "$link" ] && [ ! -L "$link" ]; then
+            echo "==> Backing up existing neomutt/$name to ${name}.bak"
+            mv "$link" "${link}.bak"
+        fi
+        ln -sf "$target" "$link"
+        echo "==> Linked $link -> $target"
+    done
+}
+
+# ---------------------------------------------------------------------------
+# Symlink irssi config into ~/.irssi. File-level on purpose: never link the
+# whole dir (it holds OTR private keys in otr/, control sockets, and large
+# third-party scripts/ that are not tracked here).
+# ---------------------------------------------------------------------------
+link_irssi() {
+    mkdir -p "$HOME/.irssi"
+    for name in config default.theme startup; do
+        local target="$DOTFILES_DIR/irssi/$name"
+        local link="$HOME/.irssi/$name"
+        if [ -e "$link" ] && [ ! -L "$link" ]; then
+            echo "==> Backing up existing irssi/$name to ${name}.bak"
+            mv "$link" "${link}.bak"
+        fi
+        ln -sf "$target" "$link"
+        echo "==> Linked $link -> $target"
+    done
+}
+
+# ---------------------------------------------------------------------------
 # Run
 # ---------------------------------------------------------------------------
 install_fish
@@ -433,6 +470,8 @@ link_sway
 link_claude
 link_zed
 link_bin
+link_neomutt
+link_irssi
 set_default_shell
 
 echo ""

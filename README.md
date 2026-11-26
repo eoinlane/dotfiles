@@ -8,6 +8,8 @@ Personal configuration for macOS, Ubuntu, and FreeBSD.
 - **`nvim/`** — Neovim configuration (lazy.nvim, LSP, Go, AI, and more)
 - **`zellij/`** — Zellij terminal multiplexer config (catppuccin-mocha theme, vim-style keybinds)
 - **`zed/`** — Zed editor config (Catppuccin Mocha, MesloLGS Nerd Font, vim mode, local-Ollama AI). See `zed/README.md` — `settings.json` ships an `OLLAMA_HOST` placeholder you fill in per machine.
+- **`neomutt/`** — NeoMutt config (`neomuttrc` + `mailcap`). HTML mail renders inline as text via w3m; links open in Chromium on demand (detached). Linked into `~/.config/neomutt`.
+- **`irssi/`** — irssi `config`, `default.theme` (dark/Catppuccin-tuned, readable window-list), and `startup`. Linked file-level into `~/.irssi` (OTR keys, sockets, and third-party `scripts/` are intentionally not tracked).
 - **`bootstrap.sh`** — One-command install script
 
 ## Quick Start

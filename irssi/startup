@@ -1,0 +1,5 @@
+/network add eamain
+/server add -auto -ssl -network eamain eamain.hopto.org 7003
+/channel add -auto #lobby eamain
+/set nick boston
+/save

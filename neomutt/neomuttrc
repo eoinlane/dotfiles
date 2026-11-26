@@ -1,0 +1,212 @@
+# ============================================================
+# Neomutt configuration
+# ============================================================
+
+# --- Identity (primary) ---
+set realname  = "Eoin Lane"
+set from      = "eoin@novalconsultancy.com"
+
+# --- Maildir root ---
+set folder          = ~/Mail
+set mbox_type       = Maildir
+set mail_check_stats = yes
+set mail_check      = 60
+
+# --- Accounts ---
+# Default account
+set spoolfile = +gmail-personal/INBOX
+
+# ============================================================
+# Virtual mailboxes (notmuch unified views)
+# ============================================================
+set nm_default_url = "notmuch:///home/eoin/Mail"
+set nm_record = yes
+set nm_record_tags = "-inbox sent"
+
+virtual-mailboxes "Unified Inbox"  "notmuch://?query=tag:inbox and tag:unread"
+virtual-mailboxes "All Unread"     "notmuch://?query=tag:unread"
+virtual-mailboxes "Flagged"        "notmuch://?query=tag:flagged"
+
+# Named mailboxes for sidebar
+named-mailboxes "Noval      INBOX"   +novalconsultancy/INBOX
+named-mailboxes "Gmail      INBOX"   +gmail-personal/INBOX
+
+# ============================================================
+# Sidebar
+# ============================================================
+set sidebar_visible       = yes
+set sidebar_width         = 22
+set sidebar_short_path    = no
+set sidebar_folder_indent = no
+set sidebar_format        = "%D%* %?N?%N/?%S"
+set sidebar_new_mail_only = no
+
+named-mailboxes "Unified Inbox" "notmuch://?query=tag:inbox and tag:unread"
+named-mailboxes "All Unread"    "notmuch://?query=tag:unread"
+named-mailboxes "Flagged"       "notmuch://?query=tag:flagged"
+
+bind index,pager \Ck sidebar-prev
+bind index,pager \Cj sidebar-next
+bind index,pager \Co sidebar-open
+bind index,pager \Cp sidebar-prev-new
+bind index,pager \Cn sidebar-next-new
+bind index,pager B sidebar-toggle-visible
+
+# ============================================================
+# Index format (clean, informative)
+# ============================================================
+set index_format = "%4C %Z %{%b %d} %-20.20L  %s%> %?M?(%M)? %4c"
+set date_format  = "%d/%m/%y %I:%M"
+set sort         = threads
+set sort_aux     = reverse-last-date-received
+set collapse_all = yes
+
+# ============================================================
+# Pager
+# ============================================================
+set pager_index_lines = 10
+set pager_context     = 3
+set pager_stop        = yes
+set menu_scroll       = yes
+set smart_wrap        = yes
+alternative_order text/plain text/enriched text/html
+auto_view text/html
+# Open HTML parts / links in Chromium (our mailcap first, then system fallback).
+set mailcap_path = "~/.config/neomutt/mailcap:/etc/mailcap"
+
+# ============================================================
+# Composing
+# ============================================================
+set editor        = nvim
+set edit_headers  = yes
+set fast_reply    = yes
+set askcc         = no
+set fcc_attach    = yes
+set forward_format = "Fwd: %s"
+set mime_forward  = yes
+set forward_quote = yes
+set sendmail      = "/usr/bin/msmtp"
+set use_from      = yes
+set envelope_from = yes
+
+# ============================================================
+# Account-switching hooks (match folder to msmtp account + from)
+# ============================================================
+folder-hook novalconsultancy   'set from="eoin@novalconsultancy.com"; set sendmail="/usr/bin/msmtp -a novalconsultancy"'
+folder-hook gmail-personal     'set from="eoinlane@gmail.com"; set sendmail="/usr/bin/msmtp -a gmail-personal"'
+
+# ============================================================
+# Colours — Dracula-inspired dark theme
+# ============================================================
+
+# General UI
+color normal       color255        color235        # white on dark grey bg
+color error        color255        color196        # white on red
+color tilde        color238        color235        # dark grey (padding)
+color message      color117        color235        # light blue messages
+color markers      color208        color235        # orange markers
+color attachment   color220        color235        # yellow attachments
+color search       color255        color53         # white on purple highlight
+color status       color255        color62         # white on purple statusbar
+color indicator    color235        color141        # dark on lavender (selected)
+color tree         color84         color235        # green thread tree
+
+# Sidebar
+color sidebar_background  color235   color235
+color sidebar_divider     color62    color235      # purple divider
+color sidebar_flagged     color208   color235      # orange = flagged
+color sidebar_highlight   color255   color62       # white on purple = selected
+color sidebar_indicator   color235   color141      # selected open mailbox
+color sidebar_new         color84    color235      # green = new mail
+color sidebar_ordinary    color245   color235      # grey = normal folders
+color sidebar_spoolfile   color141   color235      # lavender = spoolfile
+
+# Index — default row
+color index        color245   color235   ".*"
+color index_author color109   color235   ".*"      # muted blue author
+color index_date   color238   color235   ".*"
+color index_flags  color208   color235   ".*"
+color index_subject color245  color235   ".*"
+color index_size   color238   color235   ".*"
+
+# Index — new mail (brightest)
+color index        color255   color235   "~N"
+color index_author color141   color235   "~N"      # lavender author
+color index_subject color255  color235   "~N"
+
+# Index — flagged
+color index        color208   color235   "~F"
+color index_author color208   color235   "~F"
+color index_subject color208  color235   "~F"
+
+# Index — deleted
+color index        color196   color235   "~D"
+color index_author color196   color235   "~D"
+color index_subject color196  color235   "~D"
+
+# Index — tagged
+color index        color84    color235   "~T"
+color index_author color84    color235   "~T"
+
+# Index — replied/old
+color index        color238   color235   "~Q"
+color index_author color238   color235   "~Q"
+color index_subject color238  color235   "~Q"
+
+# Headers
+color hdrdefault   color103   color235              # muted purple
+color header       color141   color235   "^Subject:"
+color header       color109   color235   "^From:"
+color header       color84    color235   "^Date:"
+color header       color208   color235   "^To:|^Cc:"
+
+# Body — quoted text (cycling colours)
+color quoted       color109   color235              # blue
+color quoted1      color141   color235              # lavender
+color quoted2      color84    color235              # green
+color quoted3      color208   color235              # orange
+color quoted4      color103   color235              # purple
+
+# Body — misc
+color signature    color238   color235              # dark grey sig
+color bold         color255   color235
+color underline    color84    color235
+
+# Body — URLs and emails
+color body         color117   color235   "(https?|ftp)://[^ >]*"
+color body         color117   color235   "[a-z][a-z0-9+-]*://[^ >]*"
+color body         color117   color235   "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+
+# Body — email addresses, dates
+color body         color208   color235   "[\-\.+_a-zA-Z0-9]+@[\-\.a-zA-Z0-9]+"
+
+# ============================================================
+# Key bindings
+# ============================================================
+bind index g  noop
+bind index gg first-entry
+bind index G  last-entry
+bind index R  group-reply
+bind index <tab> sync-mailbox
+bind index p  recall-message
+
+bind pager j  next-line
+bind pager k  previous-line
+bind pager g  noop
+bind pager gg top
+bind pager G  bottom
+
+macro index,pager a  "<save-message>=novalconsultancy/Archive<enter>" "Archive message"
+macro index,pager gu "<change-folder>notmuch://?query=tag:inbox and tag:unread<enter>" "Unified inbox"
+macro index,pager gi "<change-folder>=novalconsultancy/INBOX<enter>"  "Go to Noval inbox"
+macro index,pager gI "<change-folder>=nationaltransport/INBOX<enter>" "Go to NTA inbox"
+macro index,pager gt "<change-folder>=tcd/INBOX<enter>"               "Go to TCD inbox"
+macro index,pager gp "<change-folder>=paradigmsystems/INBOX<enter>"   "Go to Paradigm inbox"
+macro index,pager gg "<change-folder>=gmail-personal/INBOX<enter>"    "Go to Gmail inbox"
+
+# ============================================================
+# Notmuch integration
+# ============================================================
+set nm_default_url = "notmuch:///home/eoin/Mail"
+macro index S "<shell-escape>notmuch new<enter><change-folder>notmuch://?query=tag:unread<enter>" "Sync and show unread"
+macro index \Cf "<enter-command>unset wait_key<enter><shell-escape>read -p 'notmuch query: ' q; echo \$q > /tmp/mutt-nm-query<enter><change-folder>notmuch://?query=\`cat /tmp/mutt-nm-query\`<enter><enter-command>set wait_key<enter>" "Search with notmuch"
