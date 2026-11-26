@@ -454,6 +454,27 @@ link_irssi() {
 }
 
 # ---------------------------------------------------------------------------
+# Symlink Doom Emacs private config (init/config/packages.el) into ~/.config/doom.
+# Doom itself must be installed first:
+#   git clone --depth 1 --recurse-submodules https://github.com/doomemacs/doomemacs ~/.config/emacs
+#   ~/.config/emacs/bin/doom sync        # (--recurse-submodules matters: modules
+#                                        #  live in the doomemacs/modules submodule)
+# ---------------------------------------------------------------------------
+link_doom() {
+    mkdir -p "$HOME/.config/doom"
+    for name in init.el config.el packages.el; do
+        local target="$DOTFILES_DIR/doom/$name"
+        local link="$HOME/.config/doom/$name"
+        if [ -e "$link" ] && [ ! -L "$link" ]; then
+            echo "==> Backing up existing doom/$name to ${name}.bak"
+            mv "$link" "${link}.bak"
+        fi
+        ln -sf "$target" "$link"
+        echo "==> Linked $link -> $target"
+    done
+}
+
+# ---------------------------------------------------------------------------
 # Run
 # ---------------------------------------------------------------------------
 install_fish
@@ -472,6 +493,7 @@ link_zed
 link_bin
 link_neomutt
 link_irssi
+link_doom
 set_default_shell
 
 echo ""

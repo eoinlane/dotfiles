@@ -10,6 +10,7 @@ Personal configuration for macOS, Ubuntu, and FreeBSD.
 - **`zed/`** — Zed editor config (Catppuccin Mocha, MesloLGS Nerd Font, vim mode, local-Ollama AI). See `zed/README.md` — `settings.json` ships an `OLLAMA_HOST` placeholder you fill in per machine.
 - **`neomutt/`** — NeoMutt config (`neomuttrc` + `mailcap`). HTML mail renders inline as text via w3m; links open in Chromium on demand (detached). Linked into `~/.config/neomutt`.
 - **`irssi/`** — irssi `config`, `default.theme` (dark/Catppuccin-tuned, readable window-list), and `startup`. Linked file-level into `~/.irssi` (OTR keys, sockets, and third-party `scripts/` are intentionally not tracked).
+- **`doom/`** — Doom Emacs private config (`init.el`, `config.el`, `packages.el`): evil (vim keys), Catppuccin Mocha, JetBrainsMono Nerd Font, eglot LSP for Go/Python/JS/Lua/sh, magit, vterm, org, markdown. Linked into `~/.config/doom`. Doom itself is installed separately (see the `link_doom` comment in `bootstrap.sh` — clone with `--recurse-submodules`).
 - **`bootstrap.sh`** — One-command install script
 
 ## Quick Start
