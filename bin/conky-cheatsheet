@@ -1,27 +1,34 @@
 #!/bin/sh
 # Render the active cheatsheet tab as Conky markup, for ${execpi} in
 # conky/cheatsheet.conf. The active tab is stored in
-# ~/.cache/conky-cheatsheet.tab ("tmux" | "neomutt"); flip it with `conky-tab`.
+# ~/.cache/conky-cheatsheet.tab ("tmux" | "neomutt" | "sys"); flip it with
+# `conky-tab`.
 #
-# Conky parses template vars (${color}, ${goto}, ${hr}, ${voffset}) in this
-# output. A literal "$" must be written "$$" or Conky logs `unknown variable`
-# (tmux's rename-session key and neomutt's sync key both need this).
+# Conky parses template vars (${color}, ${goto}, ${hr}, ${cpu}, ${mem}...) in
+# this output. A literal "$" (e.g. a keybinding) must be written "$$" or Conky
+# logs `unknown variable` — but the sys tab WANTS live vars, so those stay bare.
 #
 # Part of the olantosh dotfiles.
 
 TAB_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/conky-cheatsheet.tab"
 tab=$(cat "$TAB_FILE" 2>/dev/null)
-[ "$tab" = neomutt ] || tab=tmux
+case "$tab" in neomutt|sys) : ;; *) tab=tmux ;; esac
 
 # Tab bar: active tab green (color3), inactive dim (color4).
 A='${color3}'
 D='${color4}'
-if [ "$tab" = tmux ]; then T=$A; M=$D; else T=$D; M=$A; fi
+T=$D; M=$D; Y=$D
+case "$tab" in
+    tmux)    T=$A ;;
+    neomutt) M=$A ;;
+    sys)     Y=$A ;;
+esac
 
-printf '${font JetBrainsMono Nerd Font:bold:size=13}%s tmux ${color4}│%s neomutt ${color}${font}${color4}   ⇄ conky-tab\n' "$T" "$M"
+printf '${font JetBrainsMono Nerd Font:bold:size=12}%s tmux ${color4}│%s neomutt ${color4}│%s sys ${color}${font}\n' "$T" "$M" "$Y"
 printf '${voffset 2}${color4}${hr 2}${color}\n'
 
-if [ "$tab" = tmux ]; then
+case "$tab" in
+tmux)
 cat <<'EOF'
 ${voffset 4}${color4}prefix ${color3}^a${color4}  ·  olantosh${color}
 ${voffset 4}${color1}󰓠  PANES${color}
@@ -55,7 +62,8 @@ ${color2} ^a f${goto 128}${color}fzf picker
 ${voffset 6}${color4}${hr 1}
 ${voffset 2}${color4}${font JetBrainsMono Nerd Font:size=8}vim-tmux-navigator · resurrect · yank · fzf${font}${color}
 EOF
-else
+;;
+neomutt)
 cat <<'EOF'
 ${voffset 4}${color4}mail  ·  defaults + neomuttrc binds${color}
 ${voffset 4}${color1}󰇰  JUMP${color}
@@ -82,7 +90,7 @@ ${color2} r  R${goto 128}${color}reply / reply-all
 ${color2} f${goto 128}${color}forward
 ${color2} p${goto 128}${color}recall draft
 ${voffset 6}${color1}󰆴  ACTIONS${color}
-${color2} a${goto 128}${color}archive → Noval
+${color2} a${goto 128}${color}archive (notmuch)
 ${color2} s${goto 128}${color}save (copy to folder)
 ${color2} d  u${goto 128}${color}delete / undelete
 ${color2} N${goto 128}${color}toggle new
@@ -93,4 +101,29 @@ ${color2} ^f${goto 128}${color}notmuch query
 ${voffset 6}${color4}${hr 1}
 ${voffset 2}${color4}${font JetBrainsMono Nerd Font:size=8}mbsync · notmuch · DavMail (noval via :1143)${font}${color}
 EOF
-fi
+;;
+sys)
+cat <<'EOF'
+${voffset 4}${color4}system  ·  ${nodename}${color}
+${voffset 4}${color1}󰍛  LOAD${color}
+${color2} uptime${goto 96}${color}${uptime_short}
+${color2} load${goto 96}${color}${loadavg 1 2 3}
+${color2} cpu${goto 96}${color}${cpu cpu0}%${goto 150}${cpubar cpu0 6}
+${voffset 6}${color1}󰾆  MEMORY${color}
+${color2} ram${goto 96}${color}${mem} / ${memmax}  ${memperc}%
+${goto 96}${color3}${membar 5}${color}
+${color2} swap${goto 96}${color}${swap} / ${swapmax}  ${swapperc}%
+${voffset 6}${color1}󰋊  DISK / NET${color}
+${color2} /${goto 96}${color}${fs_used /} / ${fs_size /}
+${goto 96}${color3}${fs_bar 5 /}${color}
+${color2} eth0${goto 96}${color}↓ ${downspeed eth0}${goto 150}↑ ${upspeed eth0}
+${color2} procs${goto 96}${color}${processes} total  ${running_processes} run
+${voffset 6}${color1}󰓅  TOP CPU${color}
+${color2} ${top name 1}${goto 150}${color}${top cpu 1}%
+${color2} ${top name 2}${goto 150}${color}${top cpu 2}%
+${color2} ${top name 3}${goto 150}${color}${top cpu 3}%
+${voffset 6}${color4}${hr 1}
+${voffset 2}${color4}${font JetBrainsMono Nerd Font:size=8}olantosh · Proxmox VM 114 · Fedora 45${font}${color}
+EOF
+;;
+esac
