@@ -196,13 +196,15 @@ bind pager g  noop
 bind pager gg top
 bind pager G  bottom
 
-macro index,pager a  "<save-message>=novalconsultancy/Archive<enter>" "Archive message"
+# Archive = drop the message out of the inbox view via notmuch tags (works for
+# both accounts, no misfiling). NB: a notmuch function — use it from the notmuch
+# views (gu / ^f / S), not from a raw maildir folder (gi / gm).
+macro index,pager a  "<modify-labels-then-hide>-inbox -unread<enter>" "Archive (notmuch: drop from inbox)"
 macro index,pager gu "<change-folder>notmuch://?query=tag:inbox%20and%20tag:unread<enter>" "Unified inbox"
 macro index,pager gi "<change-folder>=novalconsultancy/INBOX<enter>"  "Go to Noval inbox"
-macro index,pager gI "<change-folder>=nationaltransport/INBOX<enter>" "Go to NTA inbox"
-macro index,pager gt "<change-folder>=tcd/INBOX<enter>"               "Go to TCD inbox"
-macro index,pager gp "<change-folder>=paradigmsystems/INBOX<enter>"   "Go to Paradigm inbox"
-macro index,pager gg "<change-folder>=gmail-personal/INBOX<enter>"    "Go to Gmail inbox"
+macro index,pager gm "<change-folder>=gmail-personal/INBOX<enter>"    "Go to Gmail inbox"
+# (gg is left free for first-entry/top; the NTA/TCD/Paradigm accounts were
+#  dropped on this box, so their gI/gt/gp jumps are gone.)
 
 # ============================================================
 # Notmuch integration

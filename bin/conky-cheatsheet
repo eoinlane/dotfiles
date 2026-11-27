@@ -60,7 +60,7 @@ cat <<'EOF'
 ${voffset 4}${color4}mail  ·  defaults + neomuttrc binds${color}
 ${voffset 4}${color1}󰇰  JUMP${color}
 ${color2} gu${goto 128}${color}unified inbox (unread)
-${color2} gg${goto 128}${color}Gmail inbox
+${color2} gm${goto 128}${color}Gmail inbox
 ${color2} gi${goto 128}${color}Noval inbox
 ${color2} c${goto 128}${color}change folder
 ${color2} l${goto 128}${color}limit / filter view
