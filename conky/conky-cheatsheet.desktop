@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Conky — cheatsheet (tmux + neomutt)
+Comment=Floating tabbed keybinding cheatsheet (Catppuccin Mocha)
+Exec=sh -c "sleep 5; exec conky -c /home/eoin/.config/conky/cheatsheet.conf"
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=5
+NoDisplay=false

@@ -507,6 +507,31 @@ link_mail() {
 }
 
 # ---------------------------------------------------------------------------
+# Conky cheatsheet panel (one floating panel, tmux/neomutt tabs). The config
+# and its GNOME autostart are linked here; the render/switch scripts
+# (conky-cheatsheet, conky-tab) ride along via link_bin into ~/.local/bin, which
+# the config calls by absolute path. Flip tabs with `conky-tab [tmux|neomutt]`.
+# ---------------------------------------------------------------------------
+link_conky() {
+    mkdir -p "$HOME/.config/conky" "$HOME/.config/autostart" "$HOME/.cache"
+    for pair in \
+        "conky/cheatsheet.conf:.config/conky/cheatsheet.conf" \
+        "conky/conky-cheatsheet.desktop:.config/autostart/conky-cheatsheet.desktop"
+    do
+        local target="$DOTFILES_DIR/${pair%%:*}"
+        local link="$HOME/${pair##*:}"
+        if [ -e "$link" ] && [ ! -L "$link" ]; then
+            echo "==> Backing up existing $(basename "$link") to $(basename "$link").bak"
+            mv "$link" "${link}.bak"
+        fi
+        ln -sf "$target" "$link"
+        echo "==> Linked $link -> $target"
+    done
+    # Seed the active-tab state file if absent.
+    [ -f "$HOME/.cache/conky-cheatsheet.tab" ] || echo tmux > "$HOME/.cache/conky-cheatsheet.tab"
+}
+
+# ---------------------------------------------------------------------------
 # Run
 # ---------------------------------------------------------------------------
 install_fish
@@ -527,6 +552,7 @@ link_neomutt
 link_irssi
 link_doom
 link_mail
+link_conky
 set_default_shell
 
 echo ""
