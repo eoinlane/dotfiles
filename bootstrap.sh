@@ -475,6 +475,38 @@ link_doom() {
 }
 
 # ---------------------------------------------------------------------------
+# Terminal-mail sync script + its cron. mail-sync.sh drives mbsync (gmail +
+# novalconsultancy-via-DavMail) and `notmuch new`; both mbsync calls are wrapped
+# in `timeout` so a hung DavMail connection can't hold the lock and starve every
+# later run. Linked into ~/bin (where the cron expects it), not ~/.local/bin.
+# The mail stack itself (neomuttrc/msmtp/mbsync/davmail accounts + app passwords)
+# is set up separately — this only installs the sync driver and its schedule.
+# ---------------------------------------------------------------------------
+link_mail() {
+    mkdir -p "$HOME/bin"
+    local target="$DOTFILES_DIR/mail/mail-sync.sh"
+    local link="$HOME/bin/mail-sync.sh"
+    if [ -e "$link" ] && [ ! -L "$link" ]; then
+        echo "==> Backing up existing bin/mail-sync.sh to mail-sync.sh.bak"
+        mv "$link" "${link}.bak"
+    fi
+    ln -sf "$target" "$link"
+    echo "==> Linked $link -> $target"
+
+    # Install the */10 cron entry if it isn't already scheduled.
+    if crontab -l 2>/dev/null | grep -Fq "$HOME/bin/mail-sync.sh"; then
+        echo "==> mail-sync cron already present"
+    else
+        {
+            crontab -l 2>/dev/null
+            echo "# Sync mail (mbsync) + reindex (notmuch) every 10 min"
+            echo "*/10 * * * * $HOME/bin/mail-sync.sh"
+        } | crontab -
+        echo "==> Installed mail-sync cron (*/10 * * * *)"
+    fi
+}
+
+# ---------------------------------------------------------------------------
 # Run
 # ---------------------------------------------------------------------------
 install_fish
@@ -494,6 +526,7 @@ link_bin
 link_neomutt
 link_irssi
 link_doom
+link_mail
 set_default_shell
 
 echo ""
