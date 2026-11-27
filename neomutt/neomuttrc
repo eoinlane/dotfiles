@@ -23,7 +23,7 @@ set nm_default_url = "notmuch:///home/eoin/Mail"
 set nm_record = yes
 set nm_record_tags = "-inbox sent"
 
-virtual-mailboxes "Unified Inbox"  "notmuch://?query=tag:inbox and tag:unread"
+virtual-mailboxes "Unified Inbox"  "notmuch://?query=tag:inbox%20and%20tag:unread"
 virtual-mailboxes "All Unread"     "notmuch://?query=tag:unread"
 virtual-mailboxes "Flagged"        "notmuch://?query=tag:flagged"
 
@@ -41,7 +41,7 @@ set sidebar_folder_indent = no
 set sidebar_format        = "%D%* %?N?%N/?%S"
 set sidebar_new_mail_only = no
 
-named-mailboxes "Unified Inbox" "notmuch://?query=tag:inbox and tag:unread"
+named-mailboxes "Unified Inbox" "notmuch://?query=tag:inbox%20and%20tag:unread"
 named-mailboxes "All Unread"    "notmuch://?query=tag:unread"
 named-mailboxes "Flagged"       "notmuch://?query=tag:flagged"
 
@@ -197,7 +197,7 @@ bind pager gg top
 bind pager G  bottom
 
 macro index,pager a  "<save-message>=novalconsultancy/Archive<enter>" "Archive message"
-macro index,pager gu "<change-folder>notmuch://?query=tag:inbox and tag:unread<enter>" "Unified inbox"
+macro index,pager gu "<change-folder>notmuch://?query=tag:inbox%20and%20tag:unread<enter>" "Unified inbox"
 macro index,pager gi "<change-folder>=novalconsultancy/INBOX<enter>"  "Go to Noval inbox"
 macro index,pager gI "<change-folder>=nationaltransport/INBOX<enter>" "Go to NTA inbox"
 macro index,pager gt "<change-folder>=tcd/INBOX<enter>"               "Go to TCD inbox"
