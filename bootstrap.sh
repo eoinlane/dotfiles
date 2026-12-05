@@ -402,6 +402,30 @@ link_zed() {
 }
 
 # ---------------------------------------------------------------------------
+# Symlink Ghostty config (OS-specific: the two platforms need different shells
+# and keybind modifiers, so there are two source files)
+#   - Linux (this box): ghostty/config.linux — bash, ctrl+shift keybinds,
+#     GNOME/Adwaita desktop integration (dark header, tabs-in-titlebar).
+#   - macOS:            ghostty/config       — fish, cmd keybinds, quick-term.
+# ---------------------------------------------------------------------------
+link_ghostty() {
+    echo "==> Linking Ghostty config..."
+    mkdir -p "$HOME/.config/ghostty"
+    local src link="$HOME/.config/ghostty/config"
+    case "$OS" in
+        Linux)  src="$DOTFILES_DIR/ghostty/config.linux" ;;
+        Darwin) src="$DOTFILES_DIR/ghostty/config" ;;
+        *)      echo "    Skipping Ghostty (no config for $OS)"; return ;;
+    esac
+    if [ -e "$link" ] && [ ! -L "$link" ]; then
+        echo "    Backing up existing config -> config.bak"
+        mv "$link" "${link}.bak"
+    fi
+    ln -sf "$src" "$link"
+    echo "    Linked $link -> $src"
+}
+
+# ---------------------------------------------------------------------------
 # Symlink ~/.local/bin helper scripts (all platforms)
 # ---------------------------------------------------------------------------
 link_bin() {
@@ -547,6 +571,7 @@ link_xfce
 link_sway
 link_claude
 link_zed
+link_ghostty
 link_bin
 link_neomutt
 link_irssi
