@@ -1,6 +1,6 @@
 #!/bin/sh
 # Switch the Conky cheatsheet tab (see conky/cheatsheet.conf + conky-cheatsheet).
-# Usage: conky-tab [tmux | neomutt | sys | next]   (no arg = next, cycles)
+# Usage: conky-tab [tmux | nvim | neomutt | sys | next]   (no arg = next, cycles)
 # The panel re-reads the tab within its update interval (~1 s).
 # Part of the olantosh dotfiles.
 
@@ -8,19 +8,21 @@ TAB_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/conky-cheatsheet.tab"
 mkdir -p "$(dirname "$TAB_FILE")"
 
 cur=$(cat "$TAB_FILE" 2>/dev/null)
-case "$cur" in neomutt|sys) : ;; *) cur=tmux ;; esac
+case "$cur" in nvim|neomutt|sys) : ;; *) cur=tmux ;; esac
 
 case "${1:-next}" in
     tmux)              new=tmux ;;
+    nvim|vim|vi|neovim) new=nvim ;;
     neomutt|mutt|mail) new=neomutt ;;
     sys|system|stats)  new=sys ;;
     next|toggle|'')
         case "$cur" in
-            tmux)    new=neomutt ;;
+            tmux)    new=nvim ;;
+            nvim)    new=neomutt ;;
             neomutt) new=sys ;;
             *)       new=tmux ;;
         esac ;;
-    *) echo "usage: conky-tab [tmux|neomutt|sys|next]" >&2; exit 2 ;;
+    *) echo "usage: conky-tab [tmux|nvim|neomutt|sys|next]" >&2; exit 2 ;;
 esac
 
 printf '%s\n' "$new" > "$TAB_FILE"

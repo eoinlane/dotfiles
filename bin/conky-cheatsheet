@@ -1,8 +1,8 @@
 #!/bin/sh
 # Render the active cheatsheet tab as Conky markup, for ${execpi} in
 # conky/cheatsheet.conf. The active tab is stored in
-# ~/.cache/conky-cheatsheet.tab ("tmux" | "neomutt" | "sys"); flip it with
-# `conky-tab`.
+# ~/.cache/conky-cheatsheet.tab ("tmux" | "nvim" | "neomutt" | "sys"); flip it
+# with `conky-tab`.
 #
 # Conky parses template vars (${color}, ${goto}, ${hr}, ${cpu}, ${mem}...) in
 # this output. A literal "$" (e.g. a keybinding) must be written "$$" or Conky
@@ -12,19 +12,20 @@
 
 TAB_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/conky-cheatsheet.tab"
 tab=$(cat "$TAB_FILE" 2>/dev/null)
-case "$tab" in neomutt|sys) : ;; *) tab=tmux ;; esac
+case "$tab" in nvim|neomutt|sys) : ;; *) tab=tmux ;; esac
 
 # Tab bar: active tab green (color3), inactive dim (color4).
 A='${color3}'
 D='${color4}'
-T=$D; M=$D; Y=$D
+T=$D; N=$D; M=$D; Y=$D
 case "$tab" in
     tmux)    T=$A ;;
+    nvim)    N=$A ;;
     neomutt) M=$A ;;
     sys)     Y=$A ;;
 esac
 
-printf '${font JetBrainsMono Nerd Font:bold:size=12}%s tmux ${color4}│%s neomutt ${color4}│%s sys ${color}${font}\n' "$T" "$M" "$Y"
+printf '${font JetBrainsMono Nerd Font:bold:size=12}%s tmux ${color4}│%s nvim ${color4}│%s neomutt ${color4}│%s sys ${color}${font}\n' "$T" "$N" "$M" "$Y"
 printf '${voffset 2}${color4}${hr 2}${color}\n'
 
 case "$tab" in
@@ -61,6 +62,45 @@ ${color2} ^a ⌃s  ⌃r${goto 128}${color}save / restore
 ${color2} ^a f${goto 128}${color}fzf picker
 ${voffset 6}${color4}${hr 1}
 ${voffset 2}${color4}${font JetBrainsMono Nerd Font:size=8}vim-tmux-navigator · resurrect · yank · fzf${font}${color}
+EOF
+;;
+nvim)
+cat <<'EOF'
+${voffset 4}${color4}LazyVim  ·  leader = Space (Spc)${color}
+${voffset 4}${color1}󰓠  FIND${color}
+${color2} Spc Spc${goto 128}${color}find files (root)
+${color2} Spc /${goto 128}${color}grep in project
+${color2} Spc ,${goto 128}${color}switch buffer
+${color2} Spc fr${goto 128}${color}recent files
+${color2} Spc e${goto 128}${color}file explorer
+${voffset 6}${color1}  CODE / LSP${color}
+${color2} gd  gr${goto 128}${color}definition / refs
+${color2} K${goto 128}${color}hover docs
+${color2} Spc ca${goto 128}${color}code action
+${color2} Spc cr${goto 128}${color}rename symbol
+${color2} ]d  [d${goto 128}${color}next / prev diag
+${voffset 6}${color1}  BUFFERS / WINDOWS${color}
+${color2} ⇧h  ⇧l${goto 128}${color}prev / next buffer
+${color2} Spc bd${goto 128}${color}close buffer
+${color2} ⌃ h j k l${goto 128}${color}move window focus
+${color2} Spc | -${goto 128}${color}split vert / horiz
+${voffset 6}${color1}󰑮  GIT${color}
+${color2} Spc gg${goto 128}${color}LazyGit
+${color2} ]h  [h${goto 128}${color}next / prev hunk
+${color2} Spc gb${goto 128}${color}blame line
+${voffset 6}${color1}󰓅  CLAUDE${color}
+${color2} Spc cc${goto 128}${color}toggle Claude pane
+${color2} Spc ac  af${goto 128}${color}toggle / focus
+${color2} Spc as${goto 128}${color}send selection ${color4}(v)${color}
+${color2} Spc aa  ad${goto 128}${color}accept / deny diff
+${voffset 6}${color1}󰍛  KB${color}
+${color2} Spc kk${goto 128}${color}find KB file
+${color2} Spc kb${goto 128}${color}daily brief
+${color2} Spc ka${goto 128}${color}ask (graph)
+${color2} Spc ke${goto 128}${color}draft email
+${color2} Spc k…${goto 128}${color}full KB suite
+${voffset 6}${color4}${hr 1}
+${voffset 2}${color4}${font JetBrainsMono Nerd Font:size=8}LazyVim · Catppuccin · claudecode · KB${font}${color}
 EOF
 ;;
 neomutt)
