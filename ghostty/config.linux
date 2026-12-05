@@ -62,3 +62,16 @@ keybind = ctrl+shift+enter=toggle_split_zoom
 # cwd inheritance for new splits/tabs, prompt marks.
 shell-integration = bash
 shell-integration-features = cursor,sudo,title
+
+# ============================================================
+# Behaviour / RDP ergonomics (2026-12-05)
+# ============================================================
+# Put selected text straight on the clipboard (default is `primary` only).
+# Over RDP to a Mac, X11 primary-selection / middle-click paste is flaky across
+# the boundary; this makes "select on the box -> Cmd+V on the Mac" just work.
+copy-on-select = clipboard
+
+# Small polish.
+mouse-hide-while-typing = true
+cursor-style-blink = false
+resize-overlay = never
