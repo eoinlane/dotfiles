@@ -1,0 +1,12 @@
+/* rofi config for olantosh. Launched (Ctrl+Alt+Space) forced onto XWayland:
+   env -u WAYLAND_DISPLAY rofi -show drun -normal-window
+   (native-Wayland rofi needs wlr-layer-shell, which GNOME/Mutter lacks). */
+configuration {
+    modi:                "drun,run,window";
+    show-icons:          true;
+    drun-display-format: "{name}";
+    display-drun:        "Apps";
+    font:                "JetBrainsMono Nerd Font 13";
+}
+
+@import "catppuccin-mocha.rasi"

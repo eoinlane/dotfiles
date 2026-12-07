@@ -1,0 +1,69 @@
+/* Catppuccin Mocha for rofi — matches Ghostty/niri/tmux across olantosh. */
+* {
+    ctp-base:     #1e1e2e;
+    ctp-mantle:   #181825;
+    ctp-surface0: #313244;
+    ctp-surface1: #45475a;
+    ctp-text:     #cdd6f4;
+    ctp-subtext0: #a6adc8;
+    ctp-blue:     #89b4fa;
+    ctp-mauve:    #cba6f7;
+    ctp-red:      #f38ba8;
+
+    background-color: transparent;
+    text-color:       @ctp-text;
+    font:             "JetBrainsMono Nerd Font 13";
+}
+
+window {
+    background-color: @ctp-base;
+    border:           2px;
+    border-color:     @ctp-blue;
+    border-radius:    12px;
+    width:            640px;
+    padding:          0;
+}
+
+mainbox {
+    padding:  12px;
+    spacing:  10px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @ctp-mantle;
+    border-radius:    8px;
+    padding:          10px 12px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt { text-color: @ctp-mauve; }
+
+entry {
+    placeholder:       "Search…";
+    placeholder-color: @ctp-subtext0;
+}
+
+listview {
+    lines:       8;
+    scrollbar:   false;
+    spacing:     2px;
+    fixed-height: false;
+}
+
+element {
+    padding:       8px 10px;
+    border-radius: 8px;
+    spacing:       10px;
+}
+element normal normal    { text-color: @ctp-text; }
+element alternate normal  { text-color: @ctp-text; }
+element selected normal   {
+    background-color: @ctp-blue;
+    text-color:       @ctp-mantle;
+}
+element selected urgent   { background-color: @ctp-red; text-color: @ctp-mantle; }
+
+element-icon { size: 1.1em; vertical-align: 0.5; }
+element-text { vertical-align: 0.5; }

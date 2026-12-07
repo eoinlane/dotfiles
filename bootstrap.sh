@@ -426,6 +426,26 @@ link_ghostty() {
 }
 
 # ---------------------------------------------------------------------------
+# Symlink rofi config + Catppuccin Mocha theme (Linux only — the GNOME box's
+# app launcher, bound to Ctrl+Alt+Space; must be launched forced onto XWayland,
+# see rofi/config.rasi). No rofi on the Macs.
+# ---------------------------------------------------------------------------
+link_rofi() {
+    [ "$OS" = "Linux" ] || { echo "==> Skipping rofi config (not Linux)"; return; }
+    echo "==> Linking rofi config..."
+    mkdir -p "$HOME/.config/rofi"
+    for name in config.rasi catppuccin-mocha.rasi; do
+        local src="$DOTFILES_DIR/rofi/$name" link="$HOME/.config/rofi/$name"
+        if [ -e "$link" ] && [ ! -L "$link" ]; then
+            echo "    Backing up existing rofi/$name -> ${name}.bak"
+            mv "$link" "${link}.bak"
+        fi
+        ln -sf "$src" "$link"
+        echo "    Linked $link -> $src"
+    done
+}
+
+# ---------------------------------------------------------------------------
 # Symlink ~/.local/bin helper scripts (all platforms)
 # ---------------------------------------------------------------------------
 link_bin() {
@@ -572,6 +592,7 @@ link_sway
 link_claude
 link_zed
 link_ghostty
+link_rofi
 link_bin
 link_neomutt
 link_irssi
