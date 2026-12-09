@@ -1,8 +1,8 @@
 #!/bin/sh
 # Render the active cheatsheet tab as Conky markup, for ${execpi} in
 # conky/cheatsheet.conf. The active tab is stored in
-# ~/.cache/conky-cheatsheet.tab ("tmux" | "nvim" | "neomutt" | "sys"); flip it
-# with `conky-tab`.
+# ~/.cache/conky-cheatsheet.tab ("tmux" | "nvim" | "neomutt" | "sys" | "wm");
+# flip it with `conky-tab`.
 #
 # Conky parses template vars (${color}, ${goto}, ${hr}, ${cpu}, ${mem}...) in
 # this output. A literal "$" (e.g. a keybinding) must be written "$$" or Conky
@@ -12,20 +12,21 @@
 
 TAB_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/conky-cheatsheet.tab"
 tab=$(cat "$TAB_FILE" 2>/dev/null)
-case "$tab" in nvim|neomutt|sys) : ;; *) tab=tmux ;; esac
+case "$tab" in nvim|neomutt|sys|wm) : ;; *) tab=tmux ;; esac
 
 # Tab bar: active tab green (color3), inactive dim (color4).
 A='${color3}'
 D='${color4}'
-T=$D; N=$D; M=$D; Y=$D
+T=$D; N=$D; M=$D; Y=$D; W=$D
 case "$tab" in
     tmux)    T=$A ;;
     nvim)    N=$A ;;
     neomutt) M=$A ;;
     sys)     Y=$A ;;
+    wm)      W=$A ;;
 esac
 
-printf '${font JetBrainsMono Nerd Font:bold:size=12}%s tmux ${color4}│%s nvim ${color4}│%s neomutt ${color4}│%s sys ${color}${font}\n' "$T" "$N" "$M" "$Y"
+printf '${font JetBrainsMono Nerd Font:bold:size=12}%s tmux ${color4}│%s nvim ${color4}│%s neomutt ${color4}│%s sys ${color4}│%s wm ${color}${font}\n' "$T" "$N" "$M" "$Y" "$W"
 printf '${voffset 2}${color4}${hr 2}${color}\n'
 
 case "$tab" in
@@ -164,6 +165,34 @@ ${color2} ${top name 2}${goto 150}${color}${top cpu 2}%
 ${color2} ${top name 3}${goto 150}${color}${top cpu 3}%
 ${voffset 6}${color4}${hr 1}
 ${voffset 2}${color4}${font JetBrainsMono Nerd Font:size=8}olantosh · Proxmox VM 114 · Fedora 45${font}${color}
+EOF
+;;
+wm)
+cat <<'EOF'
+${voffset 4}${color4}window manager  ·  tiling-assistant${color}
+${voffset 4}${color1}󰓠  TILE HALVES${color}
+${color2} ⌃⌥ h  l${goto 128}${color}left / right half
+${color2} ⌃⌥ k  j${goto 128}${color}top / bottom half
+${color2} ⌃⌥ m${goto 128}${color}maximize
+${color2} ⌃⌥ r${goto 128}${color}restore / untile
+${color2} ⌃⌥ 5${goto 128}${color}center
+${voffset 6}${color1}󰓠  QUARTERS${color}
+${color2} ⌃⌥ y  u${goto 128}${color}top-left / -right
+${color2} ⌃⌥ b  n${goto 128}${color}bot-left / -right
+${voffset 6}${color1}  CYCLE WINDOWS${color}
+${color2} ⌥ ⇥${goto 128}${color}switch apps
+${color2} ⌥ `${goto 128}${color}windows of app
+${color2} ⌥ Esc${goto 128}${color}cycle direct
+${voffset 6}${color1}  WORKSPACES${color}
+${color2} ⌃⌥ 1-4${goto 128}${color}Code Mail Chat Web
+${color2} ⌃⌥ ↑  ↓${goto 128}${color}prev / next
+${color2} ⇧⌃⌥ ↑ ↓${goto 128}${color}move window to WS
+${voffset 6}${color1}󰑮  LAUNCH${color}
+${color2} ⌃⌥ t${goto 128}${color}Ghostty
+${color2} ⌃⌥ space${goto 128}${color}rofi launcher
+${color2} ⌃⌥ c${goto 128}${color}conky: next tab
+${voffset 6}${color4}${hr 1}
+${voffset 2}${color4}${font JetBrainsMono Nerd Font:size=8}tiling-assistant · remapped off ⌘ for RDP${font}${color}
 EOF
 ;;
 esac
