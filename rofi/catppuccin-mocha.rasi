@@ -1,14 +1,48 @@
-/* Catppuccin Mocha for rofi — matches Ghostty/niri/tmux across olantosh. */
+/* Catppuccin Mocha for rofi — matches Ghostty/tmux across olantosh.
+   Self-contained: overrides rofi's STANDARD named colours (normal-background,
+   selected-normal-*, separatorcolor, …) so nothing inherits from the stock base
+   theme. Before this, only a few properties were set and the rest fell back to
+   rofi's defaults, which leaked an orange accent and pale, low-contrast rows. */
 * {
     ctp-base:     #1e1e2e;
     ctp-mantle:   #181825;
+    ctp-crust:    #11111b;
     ctp-surface0: #313244;
     ctp-surface1: #45475a;
     ctp-text:     #cdd6f4;
     ctp-subtext0: #a6adc8;
+    ctp-overlay0: #6c7086;
     ctp-blue:     #89b4fa;
     ctp-mauve:    #cba6f7;
     ctp-red:      #f38ba8;
+
+    /* rofi's standard named colours — the stock theme reads these everywhere,
+       so setting them here is what actually recolours every element state. */
+    background:                  @ctp-base;
+    foreground:                  @ctp-text;
+    separatorcolor:              @ctp-surface0;
+    bordercolor:                 @ctp-blue;
+
+    normal-background:           transparent;
+    normal-foreground:           @ctp-text;
+    alternate-normal-background: transparent;
+    alternate-normal-foreground: @ctp-text;
+    selected-normal-background:  @ctp-blue;
+    selected-normal-foreground:  @ctp-crust;
+
+    active-background:           transparent;
+    active-foreground:           @ctp-blue;
+    alternate-active-background: transparent;
+    alternate-active-foreground: @ctp-blue;
+    selected-active-background:  @ctp-mauve;
+    selected-active-foreground:  @ctp-crust;
+
+    urgent-background:           transparent;
+    urgent-foreground:           @ctp-red;
+    alternate-urgent-background: transparent;
+    alternate-urgent-foreground: @ctp-red;
+    selected-urgent-background:  @ctp-red;
+    selected-urgent-foreground:  @ctp-crust;
 
     background-color: transparent;
     text-color:       @ctp-text;
@@ -25,6 +59,7 @@ window {
 }
 
 mainbox {
+    background-color: transparent;
     padding:  12px;
     spacing:  10px;
     children: [ inputbar, listview ];
@@ -32,38 +67,47 @@ mainbox {
 
 inputbar {
     background-color: @ctp-mantle;
+    text-color:       @ctp-text;
     border-radius:    8px;
     padding:          10px 12px;
     spacing:          8px;
     children:         [ prompt, entry ];
 }
 
-prompt { text-color: @ctp-mauve; }
+prompt {
+    background-color: transparent;
+    text-color:       @ctp-mauve;
+}
 
 entry {
+    background-color:  transparent;
+    text-color:        @ctp-text;
     placeholder:       "Search…";
-    placeholder-color: @ctp-subtext0;
+    placeholder-color: @ctp-overlay0;
 }
 
 listview {
-    lines:       8;
-    scrollbar:   false;
-    spacing:     2px;
-    fixed-height: false;
+    background-color: transparent;
+    lines:            8;
+    scrollbar:        false;
+    spacing:          2px;
+    fixed-height:     false;
 }
 
 element {
-    padding:       8px 10px;
-    border-radius: 8px;
-    spacing:       10px;
+    background-color: transparent;
+    text-color:       @ctp-text;
+    padding:          8px 10px;
+    border-radius:    8px;
+    spacing:          10px;
 }
-element normal normal    { text-color: @ctp-text; }
-element alternate normal  { text-color: @ctp-text; }
-element selected normal   {
-    background-color: @ctp-blue;
-    text-color:       @ctp-mantle;
-}
-element selected urgent   { background-color: @ctp-red; text-color: @ctp-mantle; }
+element normal  normal  { background-color: transparent; text-color: @ctp-text; }
+element alternate normal { background-color: transparent; text-color: @ctp-text; }
+element normal  active  { background-color: transparent; text-color: @ctp-blue; }
+element alternate active { background-color: transparent; text-color: @ctp-blue; }
+element selected normal  { background-color: @ctp-blue;  text-color: @ctp-crust; }
+element selected active  { background-color: @ctp-mauve; text-color: @ctp-crust; }
+element selected urgent  { background-color: @ctp-red;   text-color: @ctp-crust; }
 
-element-icon { size: 1.1em; vertical-align: 0.5; }
-element-text { vertical-align: 0.5; }
+element-icon { background-color: transparent; size: 1.2em; vertical-align: 0.5; }
+element-text { background-color: transparent; text-color: inherit; vertical-align: 0.5; }
