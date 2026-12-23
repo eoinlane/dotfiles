@@ -16,7 +16,7 @@
 set -euo pipefail
 
 host="${SECONDBRAIN_HOST:-eoin@100.103.128.44}"
-dir="${SECONDBRAIN:-$HOME/Documents/secondbrain}"
+dir="${SECONDBRAIN:-$HOME/projects/secondbrain}"
 
 has_data() { [[ -r "$HOME/query_graph.py" && -d "$HOME/knowledge_base" ]]; }
 

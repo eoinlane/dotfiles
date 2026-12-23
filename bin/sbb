@@ -4,7 +4,7 @@
 # M3, so it fills in a moment after nvim starts.
 set -euo pipefail
 
-dir="${SECONDBRAIN:-$HOME/Documents/secondbrain}"
+dir="${SECONDBRAIN:-$HOME/projects/secondbrain}"
 [[ -d "$dir" ]] || { echo "sbb: no such dir: $dir (set \$SECONDBRAIN to override)" >&2; exit 1; }
 cd "$dir"
 

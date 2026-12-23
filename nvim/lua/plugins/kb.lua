@@ -4,7 +4,7 @@
 -- local plugin. It runs on the machine that holds ~/knowledge_base + ~/query_graph.py
 -- (the M3). On any other machine the commands exist but stop with a hint to run `sb`,
 -- which opens the front end on the M3 over SSH. Single mode since 2026-08-20.
-local sb = vim.fn.expand(vim.env.SECONDBRAIN or "~/Documents/secondbrain")
+local sb = vim.fn.expand(vim.env.SECONDBRAIN or "~/projects/secondbrain")
 if vim.fn.isdirectory(sb .. "/nvim/lua/kb") == 0 then
   return {}
 end
